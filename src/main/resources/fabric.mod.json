@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "mbadvisor",
+  "version": "0.1.0",
+  "name": "MineBounds Advisor",
+  "description": "Shows suggestions on screen. Never clicks, types, moves or sends commands.",
+  "environment": "client",
+  "entrypoints": { "client": ["mbadvisor.Mod"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4", "java": ">=25", "fabric-api": "*" }
+}
