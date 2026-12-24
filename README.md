@@ -1,6 +1,6 @@
 MineBounds Advisor 0.1.0 (Minecraft Java 26.4, Fabric)
 Shows suggestions on screen. It never clicks, types, moves or sends commands.
-Not compiled or tested yet.
+Builds on GitHub. Not yet tested in game.
 
 BUILD (needs a computer and JDK 25, from adoptium.net)
   1. Unzip.
