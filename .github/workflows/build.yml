@@ -1,5 +1,7 @@
 name: build
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -14,3 +16,12 @@ jobs:
         with:
           name: mbadvisor-jar
           path: build/libs/*.jar
+      - name: Save the jar to the jar branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir /tmp/out && cp build/libs/mbadvisor-*.jar /tmp/out/
+          cd /tmp/out && git init -q -b jar
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add . && git commit -qm "Built from $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" jar
