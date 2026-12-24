@@ -10,6 +10,7 @@ import java.util.function.Consumer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
@@ -33,6 +34,7 @@ public class Mod implements ClientModInitializer {
     private final Path recording = dir.resolve("mbadvisor-record.txt");
     private Advice a = new Advice();
     private boolean record = false;
+    private int ticks = 0;
     private final Set<String> seen = new HashSet<>();
 
     @Override
@@ -47,6 +49,10 @@ public class Mod implements ClientModInitializer {
                 graphics.text(font, line, 6, y, line.startsWith("!") ? 0xFFFFAA55 : 0xFFFFFFFF);
                 y += 10;
             }
+        });
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (record && ++ticks % 20 == 0) Probe.read(client, this::write);
         });
 
         // Recording: action bar text and menus you open yourself. Chat is not recorded.
@@ -94,7 +100,7 @@ public class Mod implements ClientModInitializer {
             .then(literal("record").executes(c -> {
                 record = !record;
                 seen.clear();
-                say(c.getSource(), record ? "Recording menus and action bar" : "Saved to " + recording);
+                say(c.getSource(), record ? "Recording screen text and menus" : "Saved to " + recording);
                 return 1;
             }))));
     }
@@ -123,7 +129,8 @@ public class Mod implements ClientModInitializer {
     }
 
     private void write(String line) {
-        if (!seen.add(line)) return;
+        line = Probe.visible(line);
+        if (seen.size() >= 3000 || !seen.add(line)) return;
         try {
             Files.writeString(recording, line + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         } catch (IOException ignored) { }

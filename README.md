@@ -1,4 +1,4 @@
-MineBounds Advisor 0.1.0 (Minecraft Java 26.4, Fabric)
+MineBounds Advisor 0.2.0 (Minecraft Java 26.4, Fabric)
 Shows suggestions on screen. It never clicks, types, moves or sends commands.
 Builds on GitHub. Not yet tested in game.
 
@@ -7,7 +7,7 @@ BUILD (needs a computer and JDK 25, from adoptium.net)
   2. Open a terminal in the mbadvisor folder.
   3. Windows:   gradlew.bat build
      Mac/Linux: sh gradlew build
-  4. The mod is build/libs/mbadvisor-0.1.0.jar
+  4. The mod is build/libs/mbadvisor-0.2.0.jar
   If the build fails, send the whole error.
 
 INSTALL

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "mbadvisor",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "name": "MineBounds Advisor",
   "description": "Shows suggestions on screen. Never clicks, types, moves or sends commands.",
   "environment": "client",
